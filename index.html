@@ -1,12 +1,62 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>woleskeun</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Komentator Woleskeun</title>
+<style>
+  body{margin:0;padding:20px 16px;font-family:sans-serif;background:#111;color:#fff;text-align:center}
+  main{max-width:480px;margin:auto}
+  h1{color:#ff4444}
+  button{padding:10px 16px;border:0;border-radius:20px;background:#222;color:#fff;margin:4px}
+  button.aktif{background:#ff4444}
+  ol{list-style:none;padding:0}
+  li{display:flex;gap:12px;align-items:center;background:#222;margin:10px 0;padding:14px;border-radius:12px;text-align:left}
+  .nama{flex:1;overflow-wrap:anywhere}
+  small{color:#aaa}
+</style>
 </head>
 <body>
-  <h1>Halo, ini website pertamaku!</h1>
-  <p>Dibuat dengan GitHub Pages.</p>
+<main>
+<h1>🏆 Top Komentator</h1>
+<p><a href="https://youtube.com/@woleskeun" style="color:#fff">Channel YouTube Woleskeun</a></p>
+<button id="bulan_ini" class="aktif">Bulan ini</button>
+<button id="bulan_lalu">Bulan lalu</button>
+<p id="info">Memuat…</p>
+<ol id="daftar"></ol>
+<p><small>Hanya komentar dalam 24 jam sejak upload, sekali per video.<br>
+Pertama 10 poin · ke-2 dan ke-3: 7 poin · berikutnya 5 poin.<br>
+Bonus 10 poin (diberikan di akhir bulan) jika ikut di semua video, minimal 2 video.</small></p>
+<p><small id="waktu"></small></p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let data;
+function buat(tag, teks, kelas){
+  const e = document.createElement(tag);
+  e.textContent = teks;
+  if (kelas) e.className = kelas;
+  return e;
+}
+function tampil(kunci){
+  if (!data) return;
+  const b = data[kunci];
+  ["bulan_ini","bulan_lalu"].forEach(k => el(k).className = k === kunci ? "aktif" : "");
+  const nama = new Date(b.bulan + "-15").toLocaleDateString("id-ID", {month:"long", year:"numeric"});
+  el("info").textContent = nama + " · " + b.jumlah_video + " video" + (b.peringkat.length ? "" : " · belum ada peserta");
+  el("daftar").replaceChildren(...b.peringkat.map((p,i) => {
+    const li = document.createElement("li");
+    li.append(buat("span", ["🥇","🥈","🥉"][i] || i+1),
+              buat("span", p.nama + (p.bonus ? " ⭐" : ""), "nama"),
+              buat("span", p.poin + " poin"));
+    return li;
+  }));
+}
+["bulan_ini","bulan_lalu"].forEach(k => el(k).onclick = () => tampil(k));
+fetch("data.json?t=" + Date.now())
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => { data = d; el("waktu").textContent = "Terakhir berubah: " + d.diperbarui; tampil("bulan_ini"); })
+  .catch(() => el("info").textContent = "Data peringkat belum tersedia.");
+</script>
 </body>
 </html>
