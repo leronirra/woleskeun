@@ -54,12 +54,12 @@ def komentar_24jam(video, upload, pemilik):
                 if not uid or uid == pemilik or t > upload + timedelta(hours=24):
                     continue
                 if uid not in pertama or t < pertama[uid][0]:
-                    pertama[uid] = (t, s["authorDisplayName"])
+                    pertama[uid] = (t, s["authorDisplayName"], s.get("authorProfileImageUrl", ""))
     except urllib.error.HTTPError as e:
         if e.code == 403 and b"commentsDisabled" in e.read():
             return None
         raise
-    return sorted((t, uid, nama) for uid, (t, nama) in pertama.items())
+    return sorted((t, uid, nama, foto) for uid, (t, nama, foto) in pertama.items())
 
 
 def hitung(videos, pemilik, selesai):
@@ -69,8 +69,9 @@ def hitung(videos, pemilik, selesai):
         if daftar is None:
             continue
         jumlah += 1
-        for i, (t, uid, nama) in enumerate(daftar):
-            p = orang.setdefault(uid, {"nama": nama, "poin": 0, "video": 0, "jeda": 0, "bonus": False})
+        for i, (t, uid, nama, foto) in enumerate(daftar):
+            p = orang.setdefault(uid, {"id": uid, "nama": nama, "foto": foto, "poin": 0, "video": 0, "jeda": 0, "bonus": False})
+            p["nama"], p["foto"] = nama, foto or p["foto"]
             p["poin"] += 10 if i == 0 else 7 if i < 3 else 5
             p["video"] += 1
             p["jeda"] += (t - upload).total_seconds()
@@ -82,11 +83,11 @@ def hitung(videos, pemilik, selesai):
                 p["bonus"] = True
     urut = sorted(orang.values(), key=lambda p: (-p["poin"], -p["video"], p["jeda"] / p["video"]))
     return {"jumlah_video": jumlah,
-            "peringkat": [{k: p[k] for k in ("nama", "poin", "video", "bonus")} for p in urut[:50]]}
+            "peringkat": [{k: p[k] for k in ("id", "nama", "foto", "poin", "video", "bonus")} for p in urut[:50]]}
 
 
 def main():
-    kanal = api("channels", part="contentDetails", forHandle=HANDLE)["items"][0]
+    kanal = api("channels", part="contentDetails,snippet,brandingSettings", forHandle=HANDLE)["items"][0]
     playlist = kanal["contentDetails"]["relatedPlaylists"]["uploads"]
 
     sekarang = datetime.now(WIB)
@@ -94,7 +95,12 @@ def main():
     awal_lalu = (awal_ini - timedelta(days=1)).replace(day=1)
     videos = daftar_video(playlist, awal_lalu)
 
-    hasil = {}
+    hasil = {"kanal": {
+        "nama": kanal["snippet"]["title"],
+        "logo": next((kanal["snippet"]["thumbnails"][k]["url"] for k in ("high", "medium", "default")
+                     if k in kanal["snippet"]["thumbnails"]), ""),
+        "banner": kanal.get("brandingSettings", {}).get("image", {}).get("bannerExternalUrl", ""),
+    }}
     for kunci, awal, akhir in (("bulan_ini", awal_ini, None), ("bulan_lalu", awal_lalu, awal_ini)):
         pilih = [(v, t) for v, t in videos if t >= awal and (akhir is None or t < akhir)]
         selesai = akhir is not None and sekarang >= akhir + timedelta(hours=24)
