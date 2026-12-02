@@ -5,57 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top Komentator Woleskeun</title>
 <style>
-  body{margin:0;padding:20px 16px;font-family:sans-serif;background:#111;color:#fff;text-align:center}
-  main{max-width:480px;margin:auto}
-  h1{color:#ff4444}
-  button{padding:10px 16px;border:0;border-radius:20px;background:#222;color:#fff;margin:4px}
-  button.aktif{background:#ff4444}
-  ol{list-style:none;padding:0}
-  li{display:flex;gap:12px;align-items:center;background:#222;margin:10px 0;padding:14px;border-radius:12px;text-align:left}
-  .nama{flex:1;overflow-wrap:anywhere}
-  small{color:#aaa}
+  :root{--bg:#111;--kartu:#1e1e22;--teks:#fff;--redup:#a0a0a8;--merah:#ff4444;
+        --emas:#f5c542;--perak:#c4c9d1;--perunggu:#d38b4d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--teks);text-align:center}
+  [hidden]{display:none!important}
+  a{color:inherit;text-decoration:none}
+  a:hover .nm{text-decoration:underline}
+  .banner{height:150px;background:linear-gradient(135deg,#7a1010,#ff4444) center/cover no-repeat}
+  .kepala{position:relative;max-width:520px;margin:auto}
+  .logo{position:absolute;left:50%;top:-48px;transform:translateX(-50%);width:96px;height:96px;border-radius:50%;
+        border:4px solid var(--bg);background:#333;object-fit:cover;display:block}
+  main{max-width:520px;margin:auto;padding:64px 16px 32px}
+  h1{margin:0 0 4px;font-size:1.6rem}
+  .sub{margin:0 0 16px;color:var(--redup)}
+  button{padding:10px 18px;border:0;border-radius:20px;background:var(--kartu);color:var(--teks);margin:4px;font-size:1rem}
+  button.aktif{background:var(--merah)}
+  #info{color:var(--redup);margin:12px 0 28px}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:24px}
+  .tempat{flex:1;min-width:0;max-width:150px;display:flex;flex-direction:column;align-items:center}
+  .tempat .foto{border:3px solid var(--warna)}
+  .tempat.p1{order:2;--warna:var(--emas)}.tempat.p2{order:1;--warna:var(--perak)}.tempat.p3{order:3;--warna:var(--perunggu)}
+  .medali{font-size:1.6rem;line-height:1;margin-bottom:4px}
+  .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
+      font-size:.85rem;font-weight:600;margin:8px 0 2px;min-height:2.4em}
+  .poin{color:var(--redup);font-size:.8rem;margin-bottom:8px}
+  .blok{width:100%;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;font-size:1.6rem;font-weight:700;
+        border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--warna),#0000 130%);color:#111}
+  .p1 .blok{height:130px}.p2 .blok{height:96px}.p3 .blok{height:72px}
+  .foto{border-radius:50%;object-fit:cover;background:#333;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .p1 .foto{width:84px;height:84px}.p2 .foto,.p3 .foto{width:64px;height:64px}
+  ol{list-style:none;padding:0;margin:0}
+  li a,li > div{display:flex;gap:12px;align-items:center;background:var(--kartu);margin:8px 0;padding:10px 14px;border-radius:12px;text-align:left}
+  li .no{width:24px;text-align:center;color:var(--redup);font-weight:700}
+  li .foto{width:40px;height:40px}
+  li .nm{flex:1;margin:0;min-height:0;font-size:1rem;font-weight:500}
+  li .poin{margin:0;white-space:nowrap}
+  small{color:var(--redup);line-height:1.6}
 </style>
 </head>
 <body>
+<header>
+  <div class="banner" id="banner"></div>
+  <div class="kepala"><img class="logo" id="logo" alt="Logo Woleskeun" referrerpolicy="no-referrer" hidden></div>
+</header>
 <main>
 <h1>🏆 Top Komentator</h1>
-<p><a href="https://youtube.com/@woleskeun" style="color:#fff">Channel YouTube Woleskeun</a></p>
-<button id="bulan_ini" class="aktif">Bulan ini</button>
-<button id="bulan_lalu">Bulan lalu</button>
+<p class="sub"><a href="https://youtube.com/@woleskeun" target="_blank" rel="noopener" style="text-decoration:underline">Channel YouTube Woleskeun</a></p>
+<button id="bulan_ini" class="aktif">Bulan ini</button><button id="bulan_lalu">Bulan lalu</button>
 <p id="info">Memuat…</p>
+<div class="podium" id="podium"></div>
 <ol id="daftar"></ol>
 <p><small>Hanya komentar dalam 24 jam sejak upload, sekali per video.<br>
 Pertama 10 poin · ke-2 dan ke-3: 7 poin · berikutnya 5 poin.<br>
-Bonus 10 poin (diberikan di akhir bulan) jika ikut di semua video, minimal 2 video.</small></p>
+Bonus 10 poin (diberikan di akhir bulan) jika ikut di semua video, minimal 2 video. ⭐</small></p>
 <p><small id="waktu"></small></p>
 </main>
 <script>
 const el = id => document.getElementById(id);
 let data;
+
 function buat(tag, teks, kelas){
   const e = document.createElement(tag);
-  e.textContent = teks;
+  if (teks !== undefined) e.textContent = teks;
   if (kelas) e.className = kelas;
   return e;
+}
+function foto(p){
+  const huruf = () => buat("div", (p.nama || "?").trim().charAt(0).toUpperCase(), "foto");
+  if (!p.foto) return huruf();
+  const img = buat("img", undefined, "foto");
+  img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  img.onerror = () => img.replaceWith(huruf());
+  img.src = p.foto;
+  return img;
+}
+function bungkus(p, anak){
+  // Nama dan foto menjadi link ke channel komentator
+  if (!/^UC[\w-]{22}$/.test(p.id || "")) { const d = document.createElement("div"); d.append(...anak); return d; }
+  const a = document.createElement("a");
+  a.href = "https://www.youtube.com/channel/" + p.id;
+  a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.append(...anak);
+  return a;
 }
 function tampil(kunci){
   if (!data) return;
   const b = data[kunci];
   ["bulan_ini","bulan_lalu"].forEach(k => el(k).className = k === kunci ? "aktif" : "");
-  const nama = new Date(b.bulan + "-15").toLocaleDateString("id-ID", {month:"long", year:"numeric"});
-  el("info").textContent = nama + " · " + b.jumlah_video + " video" + (b.peringkat.length ? "" : " · belum ada peserta");
-  el("daftar").replaceChildren(...b.peringkat.map((p,i) => {
+  const bulan = new Date(b.bulan + "-15").toLocaleDateString("id-ID", {month:"long", year:"numeric"});
+  el("info").textContent = bulan + " · " + b.jumlah_video + " video" + (b.peringkat.length ? "" : " · belum ada peserta");
+
+  const medali = ["🥇","🥈","🥉"];
+  el("podium").replaceChildren(...b.peringkat.slice(0,3).map((p,i) => {
+    const kolom = buat("div", undefined, "tempat p" + (i+1));
+    const bintang = p.bonus ? " ⭐" : "";
+    kolom.append(
+      buat("div", medali[i], "medali"),
+      bungkus(p, [foto(p), buat("div", p.nama + bintang, "nm")]),
+      buat("div", p.poin + " poin", "poin"),
+      buat("div", i+1, "blok"));
+    // bungkus() menaruh foto dan nama dalam satu elemen; ratakan agar rapi
+    kolom.children[1].style.cssText = "display:flex;flex-direction:column;align-items:center;max-width:100%";
+    return kolom;
+  }));
+
+  el("daftar").replaceChildren(...b.peringkat.slice(3).map((p,i) => {
     const li = document.createElement("li");
-    li.append(buat("span", ["🥇","🥈","🥉"][i] || i+1),
-              buat("span", p.nama + (p.bonus ? " ⭐" : ""), "nama"),
-              buat("span", p.poin + " poin"));
+    li.append(bungkus(p, [buat("span", i+4, "no"), foto(p),
+                          buat("span", p.nama + (p.bonus ? " ⭐" : ""), "nm"),
+                          buat("span", p.poin + " poin", "poin")]));
     return li;
   }));
 }
 ["bulan_ini","bulan_lalu"].forEach(k => el(k).onclick = () => tampil(k));
+
 fetch("data.json?t=" + Date.now())
   .then(r => { if (!r.ok) throw 0; return r.json(); })
-  .then(d => { data = d; el("waktu").textContent = "Terakhir berubah: " + d.diperbarui; tampil("bulan_ini"); })
+  .then(d => {
+    data = d;
+    const k = d.kanal || {};
+    if (k.banner) el("banner").style.backgroundImage = "url('" + encodeURI(k.banner) + "=w1707'), linear-gradient(135deg,#7a1010,#ff4444)";
+    if (k.logo) { el("logo").src = k.logo; el("logo").hidden = false; el("logo").onerror = () => el("logo").hidden = true; }
+    el("waktu").textContent = "Terakhir berubah: " + d.diperbarui;
+    tampil("bulan_ini");
+  })
   .catch(() => el("info").textContent = "Data peringkat belum tersedia.");
 </script>
 </body>
