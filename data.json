@@ -6,7 +6,7 @@
   },
   "bulan_ini": {
     "bulan": "2026-12",
-    "jumlah_video": 2,
+    "jumlah_video": 3,
     "peringkat": [
       {
         "id": "UC4mSAhuRAe-8wtZ5Co7rVWg",
@@ -25,6 +25,14 @@
         "bonus": false
       },
       {
+        "id": "UCJnhKMRt53JQjFJezeZnq8g",
+        "nama": "@NewAlterEgo",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_nHNmhgK4mtwlkvbYzWQNsHe7dvV4nJKisK6SmVW8O7u9Pa8T0cWxyinae9f8_eisKzEw=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 10,
+        "video": 1,
+        "bonus": false
+      },
+      {
         "id": "UCazGjTzEqjsogfkfL5MA1gg",
         "nama": "@malingkorek2025",
         "foto": "https://yt3.ggpht.com/_q7L4_WcMyORfd1E9n9pJ5OmOOzgJ2sHfpQp2HtWKpS6PyUrQnwJLJmL8t6fZGsxtdkBsDL3Lg=s48-c-k-c0x00ffffff-no-rj",
@@ -36,6 +44,14 @@
         "id": "UCe_Wlz_YqheIoMNuppxRiAQ",
         "nama": "@CONETOAL-jl4wz",
         "foto": "https://yt3.ggpht.com/ayDXzpVLGn92NhnFV8OacfXF6G-dKSbEvzeinyTf6bb6FNhtvRNBG_EGlEYgVLZTYHfezs9Z5g=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 7,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCLdlVhr0BkawKLWWZz5i2OA",
+        "nama": "@tinkywinkydipsylaladayat8881",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_nDAZODG21MRM3XMAA3sXZBJpZOkvxnWKfHdQL0rTzA8HI=s48-c-k-c0x00ffffff-no-rj",
         "poin": 7,
         "video": 1,
         "bonus": false
@@ -68,6 +84,14 @@
         "id": "UCnc_N-S9VDc05om0iLrNTJw",
         "nama": "@DarkSword276",
         "foto": "https://yt3.ggpht.com/zFkiYEiPG0hAlmKh_LPRq2UKehpYeCMMNzjMYZe9GVGpdqcQ0-N16_uMdsS4Xvth3DAytj-AkA=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCc25LHZyk_8h4UUhTaeHO8Q",
+        "nama": "@ibnumulyokuncoro8595",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_n20hxCRFHa--UXsiFF1vE558HrVdvd6YtRcyaw0Sz34yc=s48-c-k-c0x00ffffff-no-rj",
         "poin": 5,
         "video": 1,
         "bonus": false
@@ -207,9 +231,9 @@
         "bonus": false
       },
       {
-        "id": "UCaDoqbRE-EdJIY-7lX2P0yw",
-        "nama": "@putryembem8650",
-        "foto": "https://yt3.ggpht.com/J7nrPz-6kvbBN_lBw5mv4NkiEYATrzPWORTohNPUFJ4C3TJbntbOY8nOkacopBBxUd0x0rYljQ=s48-c-k-c0x00ffffff-no-rj",
+        "id": "UCaj0zCPhCnjJ86G1zqrqUNA",
+        "nama": "@Mr.i_001",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_nZa2L5tvX7AvSd4Ge5CNES4grhI0iSwAR0FOEKVgy-ONyNf84-qq6U12ADeVbgPcot_Q=s48-c-k-c0x00ffffff-no-rj",
         "poin": 10,
         "video": 1,
         "bonus": false
@@ -282,14 +306,6 @@
         "id": "UCD7O8GvoZWval2Pzpv7RmwA",
         "nama": "@diditarberbatov",
         "foto": "https://yt3.ggpht.com/ytc/AIdro_n3wnI0_WgfiEwwh8TMgeku3tFvs8HXmldk4bHVM3sllnU=s48-c-k-c0x00ffffff-no-rj",
-        "poin": 7,
-        "video": 1,
-        "bonus": false
-      },
-      {
-        "id": "UCaj0zCPhCnjJ86G1zqrqUNA",
-        "nama": "@Mr.i_001",
-        "foto": "https://yt3.ggpht.com/ytc/AIdro_nZa2L5tvX7AvSd4Ge5CNES4grhI0iSwAR0FOEKVgy-ONyNf84-qq6U12ADeVbgPcot_Q=s48-c-k-c0x00ffffff-no-rj",
         "poin": 7,
         "video": 1,
         "bonus": false
@@ -477,8 +493,16 @@
         "poin": 5,
         "video": 1,
         "bonus": false
+      },
+      {
+        "id": "UCHu9ruQQ4Xtg7ZqxbMceF_g",
+        "nama": "@cacawagu",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_nb3VezN7MzT_7FKtzv4E4kHkUN6Y3xRud-AhuR2qEO6Um7lPzPQnEZK0uYnh5C3usuJw=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
+        "video": 1,
+        "bonus": false
       }
     ]
   },
-  "diperbarui": "03-12-2026 09:05 WIB"
+  "diperbarui": "04-12-2026 02:00 WIB"
 }
