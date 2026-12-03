@@ -33,10 +33,42 @@
         "bonus": false
       },
       {
+        "id": "UCe_Wlz_YqheIoMNuppxRiAQ",
+        "nama": "@CONETOAL-jl4wz",
+        "foto": "https://yt3.ggpht.com/ayDXzpVLGn92NhnFV8OacfXF6G-dKSbEvzeinyTf6bb6FNhtvRNBG_EGlEYgVLZTYHfezs9Z5g=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 7,
+        "video": 1,
+        "bonus": false
+      },
+      {
         "id": "UCWrQmuS9Ebk9DbOI1LKJbAw",
         "nama": "@Yulianti_auury",
         "foto": "https://yt3.ggpht.com/ytc/AIdro_lk8UN6Sm2yXevei5XBZ0muyiJhvTS1zIloiZrEPT_2wh0ZN2PNXNrKYz2OHyMARUfXcg=s48-c-k-c0x00ffffff-no-rj",
         "poin": 7,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UC4gxnxt6yueQmXvOFv7osFw",
+        "nama": "@kirei_11_12",
+        "foto": "https://yt3.ggpht.com/J3UE6zwv_EU5dNMl3Vbya9YbNkB7h-sIZFhSPAubwFen6u-6Krqjgk_9VqcmA07Kec7nwFiDZg=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UC10t0oTyN8m10_KZILv_dFw",
+        "nama": "@cigi_official",
+        "foto": "https://yt3.ggpht.com/fZjQJvg__4iXveJKL3uvI4G_43XuTMM96NQA36jUMYY3MollHhAoSKDNovl9Sw9XLrd4Iocg=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCnc_N-S9VDc05om0iLrNTJw",
+        "nama": "@DarkSword276",
+        "foto": "https://yt3.ggpht.com/zFkiYEiPG0hAlmKh_LPRq2UKehpYeCMMNzjMYZe9GVGpdqcQ0-N16_uMdsS4Xvth3DAytj-AkA=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
         "video": 1,
         "bonus": false
       }
@@ -448,5 +480,5 @@
       }
     ]
   },
-  "diperbarui": "02-12-2026 19:26 WIB"
+  "diperbarui": "03-12-2026 09:05 WIB"
 }
