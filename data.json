@@ -100,7 +100,7 @@
   },
   "bulan_lalu": {
     "bulan": "2026-11",
-    "jumlah_video": 23,
+    "jumlah_video": 24,
     "peringkat": [
       {
         "id": "UCqL4o52moUP2wTP84uQbotQ",
@@ -194,6 +194,14 @@
         "id": "UCJuas1UTTvu7aUpoXsfLVkg",
         "nama": "@namakuilham6727",
         "foto": "https://yt3.ggpht.com/ytc/AIdro_ns9lmzTgkYf9JSfvefPzli3b_BznQj18rYlCY3s8zkBA=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 10,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCr8H2XwENMZsZLmZG1Bn83w",
+        "nama": "@DerenSatriyoputro",
+        "foto": "https://yt3.ggpht.com/OGrBFP0m6yOgrhr9hNnyRsXhtu1qNnsgQJ3fxauRusbyABD0Q3RYp_17EdwJNzjlA9a1QjGb=s48-c-k-c0x00ffffff-no-rj",
         "poin": 10,
         "video": 1,
         "bonus": false
@@ -306,6 +314,14 @@
         "id": "UCdXtuyAOPEFMtFdpRIkbe8Q",
         "nama": "@xxxx_rty",
         "foto": "https://yt3.ggpht.com/Glil0qD88UVD0ce2Fe4Iiq55BPHZR4MvXDXiZkkEhv690nFIiwSBDDyNkhUgPRP3dMq73bDjdg=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 7,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCXYxOfkkdyQpa2PXMj0oXlg",
+        "nama": "@daniarafiram.4948",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_nEAaKR44BnFP4_CQp5wpg3Yys_TCy8ekJREtKwZi8whzE=s48-c-k-c0x00ffffff-no-rj",
         "poin": 7,
         "video": 1,
         "bonus": false
@@ -488,5 +504,5 @@
       }
     ]
   },
-  "diperbarui": "04-12-2026 09:00 WIB"
+  "diperbarui": "04-12-2026 12:00 WIB"
 }
