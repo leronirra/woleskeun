@@ -12,8 +12,8 @@
         "id": "UC4mSAhuRAe-8wtZ5Co7rVWg",
         "nama": "@feedtify",
         "foto": "https://yt3.ggpht.com/shJNyZgRRfrdFRh4i0RkZmh4s5pM2mkIHRfUjKUw35z5JSQ8WVmH5cZ4ZpB4eE3Hl3Inrl0vmg=s48-c-k-c0x00ffffff-no-rj",
-        "poin": 10,
-        "video": 1,
+        "poin": 20,
+        "video": 2,
         "bonus": false
       },
       {
@@ -36,6 +36,14 @@
         "id": "UCazGjTzEqjsogfkfL5MA1gg",
         "nama": "@malingkorek2025",
         "foto": "https://yt3.ggpht.com/_q7L4_WcMyORfd1E9n9pJ5OmOOzgJ2sHfpQp2HtWKpS6PyUrQnwJLJmL8t6fZGsxtdkBsDL3Lg=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 7,
+        "video": 1,
+        "bonus": false
+      },
+      {
+        "id": "UCphvxWDzjDW0Mmyea-kC2BA",
+        "nama": "@Ulqifer",
+        "foto": "https://yt3.ggpht.com/pGzM8AsRtIIcsA0CyscJvFBqbKbvtTx93wW52dURuAxzCXI5pMPQauTsMY7J4qvqNQfxB4FFDA=s48-c-k-c0x00ffffff-no-rj",
         "poin": 7,
         "video": 1,
         "bonus": false
@@ -512,5 +520,5 @@
       }
     ]
   },
-  "diperbarui": "08-12-2026 19:00 WIB"
+  "diperbarui": "08-12-2026 22:00 WIB"
 }
