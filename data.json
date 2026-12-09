@@ -105,6 +105,14 @@
         "bonus": false
       },
       {
+        "id": "UCSe8ugthVhC5f36HTMt8t_w",
+        "nama": "@bkhyeon5815",
+        "foto": "https://yt3.ggpht.com/ytc/AIdro_ndqkyj_YUd0hLXjBPxW5kqhn2K5Ln3hgr05EfJRI--qGA=s48-c-k-c0x00ffffff-no-rj",
+        "poin": 5,
+        "video": 1,
+        "bonus": false
+      },
+      {
         "id": "UC10t0oTyN8m10_KZILv_dFw",
         "nama": "@cigi_official",
         "foto": "https://yt3.ggpht.com/fZjQJvg__4iXveJKL3uvI4G_43XuTMM96NQA36jUMYY3MollHhAoSKDNovl9Sw9XLrd4Iocg=s48-c-k-c0x00ffffff-no-rj",
@@ -536,5 +544,5 @@
       }
     ]
   },
-  "diperbarui": "09-12-2026 01:00 WIB"
+  "diperbarui": "09-12-2026 07:00 WIB"
 }
